@@ -37,7 +37,11 @@ window.VSProposals = {
           <tbody>
             <tr v-for="r in rows" :key="r.id">
               <td>{{ r.code }}</td><td>{{ r.title }}</td>
-              <td><span class="tag">{{ r.status }}</span></td>
+              <td>
+                <span class="tag" :class="r.enqueue_ledger_ok===false?'bad':''">{{ r.status }}</span>
+                <span class="tag bad" v-if="r.enqueue_ledger_ok===false">账实不符</span>
+                <span class="tag ok" v-if="r.queue_code">{{ r.queue_code }}</span>
+              </td>
               <td>{{ r.yes_power }} / {{ r.no_power }} / {{ r.abstain_power }}</td>
               <td>
                 <button class="btn ghost" @click="open(r.id)">打开</button>
@@ -58,6 +62,8 @@ window.VSProposals = {
       <h2>提案详情 {{ detail.code }}</h2>
       <p>{{ detail.body }}</p>
       <p>调用摘要：{{ detail.calldata_digest }} · 快照 {{ detail.snapshot_id }}</p>
+      <p v-if="detail.queue_code">时锁队列号：{{ detail.queue_code }}（{{ detail.queue_status }}）</p>
+      <p class="msg err" v-if="detail.enqueue_ledger_ok===false">账实不符：提案排队态与正式时锁行不一致，禁止当作已排队。</p>
     </div>
   </div>`
 };

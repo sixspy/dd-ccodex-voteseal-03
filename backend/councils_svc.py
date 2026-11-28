@@ -36,6 +36,44 @@ def get_council(council_id: int, user=Depends(current_user)):
         return row_to_dict(row)
 
 
+@router.get("/{council_id}/enqueue-ledger")
+def enqueue_ledger(council_id: int, user=Depends(current_user)):
+    """交班双栏：本议事会提案排队态与时锁队列号对栏，差额须为零。"""
+    with connect() as conn:
+        council = conn.execute("SELECT * FROM councils WHERE id=?", (council_id,)).fetchone()
+        if not council:
+            raise HTTPException(404, "议事会不存在")
+        props = rows_to_list(
+            conn.execute(
+                "SELECT id AS proposal_id, code, status FROM proposals "
+                "WHERE council_id=? AND status='queued' ORDER BY id",
+                (council_id,),
+            ).fetchall()
+        )
+        rows = rows_to_list(
+            conn.execute(
+                "SELECT id AS queue_id, code, proposal_id, status FROM timelock_queue "
+                "WHERE council_id=? AND status IN ('queued','ready') ORDER BY id",
+                (council_id,),
+            ).fetchall()
+        )
+        row_pids = {r["proposal_id"] for r in rows}
+        prop_pids = {p["proposal_id"] for p in props}
+        missing_queue = [p for p in props if p["proposal_id"] not in row_pids]
+        orphan_queue = [r for r in rows if r["proposal_id"] not in prop_pids]
+        delta = len(props) - len(rows)
+        return {
+            "council_id": council_id,
+            "council_code": council["code"],
+            "proposals": props,
+            "queue_rows": rows,
+            "missing_queue": missing_queue,
+            "orphan_queue": orphan_queue,
+            "delta": delta,
+            "ok": delta == 0 and not missing_queue and not orphan_queue,
+        }
+
+
 @router.post("")
 def create_council(body: CouncilIn, user=Depends(require_roles("admin"))):
     with connect() as conn:

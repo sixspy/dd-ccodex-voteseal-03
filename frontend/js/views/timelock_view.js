@@ -25,10 +25,14 @@ window.VSTimelock = {
       <h2>时锁队列</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>编号</th><th>提案</th><th>状态</th><th>ETA</th><th>操作</th></tr></thead>
+          <thead><tr><th>队列号</th><th>提案</th><th>提案排队态</th><th>状态</th><th>ETA</th><th>操作</th></tr></thead>
           <tbody>
             <tr v-for="r in rows" :key="r.id">
-              <td>{{ r.code }}</td><td>{{ r.proposal_id }}</td>
+              <td>{{ r.code }}</td><td>{{ r.proposal_code || r.proposal_id }}</td>
+              <td>
+                <span class="tag" :class="r.enqueue_ledger_ok===false?'bad':''">{{ r.proposal_status }}</span>
+                <span class="tag bad" v-if="r.enqueue_ledger_ok===false">账实不符</span>
+              </td>
               <td><span class="tag" :class="r.status==='ready'?'ok':(r.status==='queued'?'warn':'')">{{ r.status }}</span></td>
               <td>{{ fmt(r.eta_at) }}</td>
               <td>

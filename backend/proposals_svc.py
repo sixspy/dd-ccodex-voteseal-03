@@ -27,19 +27,35 @@ class PublishIn(BaseModel):
     voting_secs: int = Field(ge=60, default=3600)
 
 
+def _with_enqueue_ledger(row) -> dict:
+    """提案联出活跃时锁行：queued 与正式队列行互为账实，缺一即不符。"""
+    data = row_to_dict(row)
+    has_row = data.get("queue_code") is not None
+    is_queued = data["status"] == "queued"
+    data["enqueue_ledger_ok"] = is_queued == has_row
+    return data
+
+
+_PROPOSAL_SELECT = (
+    "SELECT p.*, q.code AS queue_code, q.status AS queue_status FROM proposals p "
+    "LEFT JOIN timelock_queue q ON q.proposal_id=p.id AND q.status IN ('queued','ready')"
+)
+
+
 @router.get("")
 def list_proposals(user=Depends(current_user)):
     with connect() as conn:
-        return rows_to_list(conn.execute("SELECT * FROM proposals ORDER BY id DESC").fetchall())
+        rows = conn.execute(f"{_PROPOSAL_SELECT} ORDER BY p.id DESC").fetchall()
+        return [_with_enqueue_ledger(r) for r in rows]
 
 
 @router.get("/{proposal_id}")
 def get_proposal(proposal_id: int, user=Depends(current_user)):
     with connect() as conn:
-        row = conn.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
+        row = conn.execute(f"{_PROPOSAL_SELECT} WHERE p.id=?", (proposal_id,)).fetchone()
         if not row:
             raise HTTPException(404, "提案不存在")
-        data = row_to_dict(row)
+        data = _with_enqueue_ledger(row)
         data["ballots"] = rows_to_list(
             conn.execute(
                 "SELECT * FROM ballots WHERE proposal_id=? ORDER BY id", (proposal_id,)
