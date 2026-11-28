@@ -1,0 +1,11 @@
+[
+  {
+    "code": "DLG-HIST",
+    "from_address": "0xFFF6",
+    "to_address": "0xAAA1",
+    "amount": 10,
+    "status": "revoked",
+    "created_at": 1732613600.0,
+    "note": "历史撤销"
+  }
+]

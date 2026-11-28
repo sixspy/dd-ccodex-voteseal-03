@@ -1,0 +1,47 @@
+[
+  {
+    "code": "BAL-001",
+    "proposal_id": 1,
+    "voter": "0xAAA1",
+    "choice": "yes",
+    "power": 1200,
+    "created_at": 1732697000.0,
+    "note": ""
+  },
+  {
+    "code": "BAL-002",
+    "proposal_id": 2,
+    "voter": "0xAAA1",
+    "choice": "yes",
+    "power": 1200,
+    "created_at": 1732550000.0,
+    "note": ""
+  },
+  {
+    "code": "BAL-003",
+    "proposal_id": 2,
+    "voter": "0xBBB2",
+    "choice": "yes",
+    "power": 800,
+    "created_at": 1732551000.0,
+    "note": ""
+  },
+  {
+    "code": "BAL-004",
+    "proposal_id": 2,
+    "voter": "0xCCC3",
+    "choice": "no",
+    "power": 200,
+    "created_at": 1732552000.0,
+    "note": ""
+  },
+  {
+    "code": "BAL-005",
+    "proposal_id": 2,
+    "voter": "0xDDD4",
+    "choice": "abstain",
+    "power": 100,
+    "created_at": 1732553000.0,
+    "note": ""
+  }
+]

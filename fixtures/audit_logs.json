@@ -1,0 +1,18 @@
+[
+  {
+    "code": "AUD-0001",
+    "actor": "admin",
+    "action": "seed",
+    "target": "system",
+    "detail": "初始种子",
+    "created_at": 1732200000.0
+  },
+  {
+    "code": "AUD-0002",
+    "actor": "delegate",
+    "action": "proposal.publish",
+    "target": "PROP-TREASURY",
+    "detail": "公示投票",
+    "created_at": 1732696400.0
+  }
+]

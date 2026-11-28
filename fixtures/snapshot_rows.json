@@ -1,0 +1,52 @@
+[
+  {
+    "snapshot_id": 1,
+    "address": "0xAAA1",
+    "power": 1200
+  },
+  {
+    "snapshot_id": 1,
+    "address": "0xBBB2",
+    "power": 800
+  },
+  {
+    "snapshot_id": 1,
+    "address": "0xCCC3",
+    "power": 600
+  },
+  {
+    "snapshot_id": 1,
+    "address": "0xDDD4",
+    "power": 400
+  },
+  {
+    "snapshot_id": 1,
+    "address": "0xEEE5",
+    "power": 200
+  },
+  {
+    "snapshot_id": 2,
+    "address": "0xAAA1",
+    "power": 1200
+  },
+  {
+    "snapshot_id": 2,
+    "address": "0xBBB2",
+    "power": 800
+  },
+  {
+    "snapshot_id": 2,
+    "address": "0xCCC3",
+    "power": 600
+  },
+  {
+    "snapshot_id": 2,
+    "address": "0xDDD4",
+    "power": 400
+  },
+  {
+    "snapshot_id": 2,
+    "address": "0xEEE5",
+    "power": 200
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "code": "RX-001",
+    "proposal_id": 5,
+    "queue_id": 2,
+    "status": "official",
+    "tx_digest": "tx_docs_migrated",
+    "executed_by": "admin",
+    "created_at": 1732460000.0,
+    "note": ""
+  }
+]

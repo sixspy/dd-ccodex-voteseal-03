@@ -1,0 +1,22 @@
+[
+  {
+    "code": "SNAP-F1",
+    "council_id": 1,
+    "block_label": "block-1900100",
+    "status": "frozen",
+    "total_power": 3200,
+    "created_at": 1732692800.0,
+    "frozen_at": 1732693000.0,
+    "note": "主网冻结快照"
+  },
+  {
+    "code": "SNAP-D1",
+    "council_id": 1,
+    "block_label": "block-1900200",
+    "status": "draft",
+    "total_power": 3200,
+    "created_at": 1732699000.0,
+    "frozen_at": null,
+    "note": "草稿快照"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "code": "TL-001",
+    "proposal_id": 3,
+    "council_id": 2,
+    "status": "queued",
+    "eta_at": 1732701800.0,
+    "queued_at": 1732698200.0,
+    "executed_at": null,
+    "note": "实验链迁移时锁"
+  },
+  {
+    "code": "TL-DONE",
+    "proposal_id": 5,
+    "council_id": 1,
+    "status": "executed",
+    "eta_at": 1732450000.0,
+    "queued_at": 1732420000.0,
+    "executed_at": 1732460000.0,
+    "note": ""
+  }
+]

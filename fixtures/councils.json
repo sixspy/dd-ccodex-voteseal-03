@@ -1,0 +1,32 @@
+[
+  {
+    "code": "GOV-MAIN",
+    "title": "主网议事会",
+    "chain_id": 1,
+    "quorum_bps": 4000,
+    "pass_bps": 5000,
+    "timelock_secs": 86400,
+    "status": "active",
+    "note": "主治理"
+  },
+  {
+    "code": "GOV-LAB",
+    "title": "实验议事会",
+    "chain_id": 5,
+    "quorum_bps": 3000,
+    "pass_bps": 5100,
+    "timelock_secs": 3600,
+    "status": "active",
+    "note": "短时锁"
+  },
+  {
+    "code": "GOV-FROZEN",
+    "title": "冻结议事会",
+    "chain_id": 1,
+    "quorum_bps": 5000,
+    "pass_bps": 6000,
+    "timelock_secs": 172800,
+    "status": "frozen",
+    "note": "暂停"
+  }
+]

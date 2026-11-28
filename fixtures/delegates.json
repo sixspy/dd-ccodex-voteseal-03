@@ -1,0 +1,50 @@
+[
+  {
+    "address": "0xAAA1",
+    "display_name": "北门金库",
+    "voting_power": 1200,
+    "status": "active",
+    "joined_at": 1732700000.0,
+    "note": ""
+  },
+  {
+    "address": "0xBBB2",
+    "display_name": "东桥金库",
+    "voting_power": 800,
+    "status": "active",
+    "joined_at": 1732700000.0,
+    "note": ""
+  },
+  {
+    "address": "0xCCC3",
+    "display_name": "南苑金库",
+    "voting_power": 600,
+    "status": "active",
+    "joined_at": 1732700000.0,
+    "note": ""
+  },
+  {
+    "address": "0xDDD4",
+    "display_name": "西岭金库",
+    "voting_power": 400,
+    "status": "active",
+    "joined_at": 1732700000.0,
+    "note": ""
+  },
+  {
+    "address": "0xEEE5",
+    "display_name": "中庭金库",
+    "voting_power": 200,
+    "status": "active",
+    "joined_at": 1732700000.0,
+    "note": ""
+  },
+  {
+    "address": "0xFFF6",
+    "display_name": "休眠金库",
+    "voting_power": 50,
+    "status": "inactive",
+    "joined_at": 1732700000.0,
+    "note": "停用"
+  }
+]
